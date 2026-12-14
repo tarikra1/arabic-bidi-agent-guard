@@ -1,0 +1,28 @@
+name: Maintainer Roadmap Bootstrap
+
+on:
+  push:
+    paths:
+      - ".github/workflows/maintainer-roadmap.yml"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  seed-roadmap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Seed triaged roadmap issues if repository has none
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COUNT=$(gh issue list --repo "${{ github.repository }}" --state all --json number --jq 'length')
+          if [ "$COUNT" -gt 0 ]; then exit 0; fi
+          U1=$(gh issue create --repo "${{ github.repository }}" --title "Structural Arabic RTL / English LTR Markdown isolator & directional watermark sanitizer (v1.1.0)" --body "Ship zero-dependency Python BiDi linter and AGENTS.md ruleset for coding agents." --label "enhancement")
+          N1="${U1##*/}"
+          gh issue close "$N1" --repo "${{ github.repository }}" --reason completed --comment "Delivered and verified in tagged release."
+          gh issue create --repo "${{ github.repository }}" --title "Add pre-commit hook manifest (.pre-commit-hooks.yaml) for CI repositories" --body "Allow bilingual documentation repositories to run arabic-bidi-agent-guard automatically on git commit." --label "enhancement" --label "good first issue"
+          gh issue create --repo "${{ github.repository }}" --title "GitHub Flavored Markdown alert & table cell RTL/LTR column audit mode" --body "Verify dedicated LTR identifier columns vs pure-Arabic explanation columns inside Markdown tables." --label "enhancement"

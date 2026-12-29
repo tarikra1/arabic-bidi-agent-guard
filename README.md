@@ -45,6 +45,21 @@ bidi-guard check draft.md --json
 bidi-guard strip-controls draft.md
 ```
 
+### Run checks before each commit
+
+Try the hook on one file with `pre-commit try-repo /path/to/arabic-bidi-agent-guard bidi-guard --files README.md`.
+To enable it in another repository, add this entry to `.pre-commit-config.yaml` and replace the revision with a tag or commit containing the hook manifest.
+
+```yaml
+repos:
+  - repo: https://github.com/tarikra1/arabic-bidi-agent-guard
+    rev: "<tag-or-commit>"
+    hooks:
+      - id: bidi-guard
+```
+
+Run `pre-commit install` once. The hook checks staged Markdown files and reports collisions without rewriting the files. Run `pre-commit run bidi-guard --all-files` to check the whole repository.
+
 ### 3. Add to Claude Code / Cursor / Antigravity
 
 Append [`rules/AGENTS.md`](rules/AGENTS.md) to your project or global agent instructions:
